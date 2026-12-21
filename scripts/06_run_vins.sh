@@ -7,7 +7,7 @@
 #   RATE   [1.0]               ros2 bag play rate
 #   RVIZ   [0]                 1 = open RViz with config/rviz/vins_mono_imu.rviz
 #   RUN    [run1]              output sub-folder name
-#   CONFIG                     override the config file
+#   CONFIG, BAG, OUT           override config file, bag folder, output folder
 # Output: results/<SEQ>/<MODE>/<RUN>/{est.tum, vins.log, vins_time.txt, ...}
 set -eo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -20,8 +20,8 @@ RATE=${RATE:-1.0}
 RVIZ=${RVIZ:-0}
 RUN=${RUN:-run1}
 CONFIG=${CONFIG:-$REPO/config/euroc/euroc_${MODE}_config.yaml}
-BAG="$DATA/$SEQ/${SEQ}_ros2"
-OUT="$REPO/results/$SEQ/$MODE/$RUN"
+BAG=${BAG:-$DATA/$SEQ/${SEQ}_ros2}
+OUT=${OUT:-$REPO/results/$SEQ/$MODE/$RUN}
 mkdir -p "$OUT"
 
 source /opt/ros/humble/setup.bash

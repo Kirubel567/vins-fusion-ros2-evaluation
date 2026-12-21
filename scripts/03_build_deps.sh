@@ -6,7 +6,7 @@
 # (Ubuntu 22.04 ships Ceres 2.0.0, which also works with VINS-Fusion.)
 #
 # The report's run used this script because the build machine had no root
-# access inside WSL. Takes ~35 min on a 2-core i7-6500U with JOBS=2.
+# access inside WSL. Takes ~40 min on a 2-core i7-6500U with JOBS=2.
 set -euo pipefail
 
 PREFIX=${PREFIX:-$HOME/opt/vins_deps}

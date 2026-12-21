@@ -1,0 +1,64 @@
+%YAML:1.0
+# VINS-Fusion mono+IMU configuration for a handheld Android phone recorded with
+# OpenCamera Sensors and converted by scripts/handheld/phone_to_ros2bag.py.
+# Differences from config/euroc/euroc_mono_imu_config.yaml are marked  # CHANGED
+
+#common parameters
+imu: 1
+num_of_cam: 1
+
+imu_topic: "/imu0"
+image0_topic: "/cam0/image_raw"
+image1_topic: "/cam1/image_raw"
+output_path: "/tmp/vins_output/"                 # CHANGED ("~" is not expanded)
+
+cam0_calib: "cam0_pinhole.yaml"                  # CHANGED: written by calibrate_camera.py
+image_width: 640                                 # CHANGED: must match the bag images
+image_height: 480                                # CHANGED: 360 for 16:9 video
+
+# Extrinsic parameter between IMU (Android sensor frame) and camera.
+# Initial guess for the REAR camera of a phone whose camera sensor orientation
+# is 90 deg (most Android phones), images in raw sensor orientation:
+#   x_cam = -y_dev, y_cam = -x_dev, z_cam = -z_dev, lens ~0-5 cm from the IMU.
+# It is refined online, so a few degrees / centimetres of error are fine.
+estimate_extrinsic: 1                            # CHANGED: phone extrinsic is not calibrated
+body_T_cam0: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [ 0.0, -1.0,  0.0, 0.0,
+          -1.0,  0.0,  0.0, 0.0,
+           0.0,  0.0, -1.0, 0.0,
+           0.0,  0.0,  0.0, 1.0]
+
+#Multiple thread support
+multiple_thread: 1
+
+#feature traker paprameters
+max_cnt: 150
+min_dist: 25                                     # CHANGED: smaller images than EuRoC
+freq: 10
+F_threshold: 1.0
+show_track: 1
+flow_back: 1
+
+#optimization parameters
+max_solver_time: 0.04
+max_num_iterations: 8
+keyframe_parallax: 10.0
+
+#imu parameters: phone MEMS IMUs are noisier than the ADIS16448 in EuRoC   # CHANGED
+acc_n: 0.2
+gyr_n: 0.02
+acc_w: 0.002
+gyr_w: 0.0002
+g_norm: 9.81
+
+#unsynchronization parameters
+estimate_td: 1                                   # CHANGED: estimate camera-IMU time offset
+td: 0.0
+
+#loop closure parameters
+load_previous_pose_graph: 0
+pose_graph_save_path: "/tmp/vins_output/pose_graph/"
+save_image: 0
