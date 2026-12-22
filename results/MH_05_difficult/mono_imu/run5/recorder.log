@@ -1,0 +1,18 @@
+[INFO] [1797896261.100223154] [odometry_tum_recorder]: recording /odometry -> /mnt/d/2Month/python/robotics/assignment/results/MH_05_difficult/mono_imu/run5/est.tum
+wrote 2186 poses; latency [s, dataset time] median 0.062 p95 0.093 max 0.378
+Traceback (most recent call last):
+  File "/mnt/d/2Month/python/robotics/assignment/scripts/record_odometry_tum.py", line 83, in <module>
+    main()
+  File "/mnt/d/2Month/python/robotics/assignment/scripts/record_odometry_tum.py", line 73, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 657, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130

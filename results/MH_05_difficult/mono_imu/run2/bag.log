@@ -1,0 +1,8 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1797895522.392529494] [rosbag2_storage]: Opened database '/home/kirubel/datasets/euroc/MH_05_difficult/MH_05_difficult_ros2/MH_05_difficult_ros2.db3' for READ_ONLY.
+[INFO] [1797895522.393926290] [rosbag2_player]: Set rate to 0.5
+[INFO] [1797895522.409291145] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1797895522.410250142] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1797895522.411162839] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1797895522.411930437] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1797895522.412664935] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1797895522.414242230] [rosbag2_storage]: Opened database '/home/kirubel/datasets/euroc/MH_05_difficult/MH_05_difficult_ros2/MH_05_difficult_ros2.db3' for READ_ONLY.

@@ -114,7 +114,7 @@ def main():
               "using the first min(n) and assuming no dropped frames", file=sys.stderr)
 
     min_dt = int(1e9 / a.fps) if a.fps > 0 else 0
-    with Writer(a.out, version=5) as w:   # bag version 5 = readable by Humble
+    with Writer(a.out, version=8) as w:   # metadata v8: rosbags-convert output, read fine by Humble
         c_img = w.add_connection("/cam0/image_raw", Image.__msgtype__, typestore=ts)
         c_imu = w.add_connection("/imu0", Imu.__msgtype__, typestore=ts)
         n_imu = 0

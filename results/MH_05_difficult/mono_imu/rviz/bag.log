@@ -1,0 +1,8 @@
+[INFO] [1797898666.818184589] [rosbag2_storage]: Opened database '/home/kirubel/datasets/euroc/MH_05_difficult/MH_05_difficult_ros2/MH_05_difficult_ros2.db3' for READ_ONLY.
+[INFO] [1797898666.819068256] [rosbag2_player]: Set rate to 0.25
+[INFO] [1797898666.855276502] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1797898666.856840794] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1797898666.858155569] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1797898666.858942344] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1797898666.859686952] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1797898666.862044069] [rosbag2_storage]: Opened database '/home/kirubel/datasets/euroc/MH_05_difficult/MH_05_difficult_ros2/MH_05_difficult_ros2.db3' for READ_ONLY.

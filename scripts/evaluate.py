@@ -76,6 +76,26 @@ def main():
                 entry[name] = {"error": str(e)}
         rpe[str(d)] = entry
 
+    # ---- VINS-Mono protocol (Sect. IX-A of the VINS-Mono paper) ------------
+    # "throw the first 100 outputs, use the following 150 outputs to align with
+    # the ground truth, and compare the remaining outputs". VINS-Mono outputs at
+    # 10 Hz, so this is done by time: skip 10 s, align on the next 15 s.
+    tm = est.timestamps - est.timestamps[0]
+    win = np.where((tm >= 10.0) & (tm < 25.0))[0]
+    rest = np.where(tm >= 25.0)[0]
+    e_w, r_w = copy.deepcopy(est), copy.deepcopy(ref)
+    e_w.reduce_to_ids(win); r_w.reduce_to_ids(win)
+    Rm, tm_, _ = e_w.align(r_w, correct_scale=False)
+    Tm = np.eye(4); Tm[:3, :3] = Rm; Tm[:3, 3] = tm_
+    est_vm = copy.deepcopy(est); est_vm.transform(Tm)
+    err_vm = np.linalg.norm(est_vm.positions_xyz - ref.positions_xyz, axis=1)
+    dist = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(ref.positions_xyz, axis=0), axis=1))])
+    vm = {"align_window_s": [10.0, 25.0],
+          "trans_err_after_window_m": {"mean": float(err_vm[rest].mean()),
+                                       "max": float(err_vm[rest].max()),
+                                       "final": float(err_vm[-1])},
+          "distance_m": dist[::10].tolist(), "trans_err_m": err_vm[::10].tolist()}
+
     t_est = est_full.timestamps
     t_ref = ref_full.timestamps
     res = {
@@ -98,7 +118,14 @@ def main():
                 for k, v in rpe.items()},
         "end_point_drift_m": float(np.linalg.norm(
             est_se3.positions_xyz[-1] - ref.positions_xyz[-1])),
+        "vins_mono_protocol": vm,
     }
+    lat_file = a.est + ".latency"
+    if os.path.exists(lat_file) and os.path.getsize(lat_file) > 0:
+        lat = np.loadtxt(lat_file, ndmin=2)[:, 1]
+        res["output_latency_s"] = {"median": float(np.median(lat)),
+                                   "p95": float(np.percentile(lat, 95)),
+                                   "max": float(lat.max())}
     with open(os.path.join(a.out, "metrics.json"), "w") as f:
         json.dump(res, f, indent=2)
     np.savez(os.path.join(a.out, "errors.npz"),
@@ -137,10 +164,10 @@ def main():
 
     ok = [d for d in RPE_DELTAS_M if d >= 2 and rpe[str(d)].get("trans_m_values")]
     fig, axs = plt.subplots(1, 2, figsize=(9, 3.6))
-    axs[0].boxplot([rpe[str(d)]["trans_m_values"] for d in ok], labels=[str(d) for d in ok],
+    axs[0].boxplot([rpe[str(d)]["trans_m_values"] for d in ok], tick_labels=[str(d) for d in ok],
                    showfliers=False)
     axs[0].set_xlabel("distance [m]"); axs[0].set_ylabel("translation error [m]")
-    axs[1].boxplot([rpe[str(d)]["rot_deg_values"] for d in ok], labels=[str(d) for d in ok],
+    axs[1].boxplot([rpe[str(d)]["rot_deg_values"] for d in ok], tick_labels=[str(d) for d in ok],
                    showfliers=False)
     axs[1].set_xlabel("distance [m]"); axs[1].set_ylabel("rotation error [deg]")
     for x in axs:

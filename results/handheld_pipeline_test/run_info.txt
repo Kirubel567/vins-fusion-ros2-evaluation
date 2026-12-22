@@ -1,0 +1,9 @@
+date: 2026-12-22T03:33:21+03:00
+seq: MH_05_difficult
+mode: mono_imu
+rate: 0.5
+config: /mnt/d/2Month/python/robotics/assignment/config/euroc/euroc_mono_imu_config.yaml
+rviz: 0
+vins_fusion_ros2 commit: 0cdd0224b210ec40fdd951eca8a1973c18a7dc26
+topics: /cam0/image_raw /imu0
+bag_play_wall_s: 236.5

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Builds glog 0.6.0 and Ceres Solver 2.1.0 into a user prefix (no root needed).
 #
-# If you have sudo you can skip this script and run instead:
-#     sudo apt install libgoogle-glog-dev libceres-dev
-# (Ubuntu 22.04 ships Ceres 2.0.0, which also works with VINS-Fusion.)
+# Why build them ourselves: the port's README asks for Ceres 2.1.0, but
+# Ubuntu 22.04's apt only has Ceres 2.0.0 (libceres-dev), and our setup ran
+# without root anyway. We have not tested the port against apt's Ceres 2.0.
 #
-# The report's run used this script because the build machine had no root
-# access inside WSL. Takes ~40 min on a 2-core i7-6500U with JOBS=2.
+# Takes about 40 min on a 2-core i7-6500U with JOBS=2; more jobs ran the
+# 3 GB WSL VM out of memory.
 set -euo pipefail
 
 PREFIX=${PREFIX:-$HOME/opt/vins_deps}

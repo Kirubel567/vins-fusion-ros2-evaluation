@@ -1,0 +1,139 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I20261222 02:55:53.221697   612 parameters.h:102] USE_IMU: 1
+I20261222 02:55:53.223383   612 parameters.h:119] result path ~/output//vio.csv
+I20261222 02:55:53.225267   612 parameters.h:170] STEREO: 0
+I20261222 02:55:53.226505   612 estimator.cpp:83]  exitrinsic cam[0]: 
+ 0.0148655  -0.999881  0.0041403
+  0.999557  0.0149672  0.0257155
+-0.0257744 0.00375619   0.999661
+-0.0216401  -0.064677 0.00981073
+I20261222 02:56:09.525563   639 estimator.cpp:320] Average acceleration:    9.01511 -0.0478658   -3.79774
+I20261222 02:56:09.561546   639 estimator.cpp:326] init R0: 
+ 0.388249 0.0116141  0.921482
+        0 -0.999921 0.0126027
+ 0.921555 -0.004893 -0.388218
+W20261222 02:56:10.202714   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:10.221377   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:10.384745   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:10.399902   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:10.448536   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:10.465417   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:10.593709   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:10.597599   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:10.731262   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:10.834262   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:10.908031   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:11.026187   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:11.148855   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:11.184712   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:11.318189   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:11.392904   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:11.460861   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:11.471473   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:11.732381   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:11.757628   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:11.933017   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:11.976233   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:12.196269   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:12.200510   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:12.439697   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:12.447526   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:12.722005   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:12.738610   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:12.926409   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:12.957832   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:13.200970   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:13.225644   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:13.507910   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:13.531001   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:13.788926   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:13.829757   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:13.922853   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:13.925910   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:14.227841   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:14.234001   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:14.409509   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:14.447007   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:14.735395   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:14.757521   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:14.917627   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:14.927018   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:15.198745   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:15.208129   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:15.482048   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:15.516626   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:15.906724   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:16.171130   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:16.311408   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:16.365433   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:16.553871   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:16.631261   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:16.767059   639 estimator.cpp:670] IMU excitation insufficient
+W20261222 02:56:16.794509   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:17.440375   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:18.004192   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:18.367266   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:18.663866   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:19.017696   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:19.451472   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:19.873011   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:20.264034   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:20.603225   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:21.140918   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:21.467312   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:21.805933   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:22.394769   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:22.750276   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:22.843431   639 estimator.cpp:680] Not enough features or parallax; Move device around!!!
+W20261222 02:56:23.272109   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:23.523980   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:23.961499   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:24.363241   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:25.031013   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:25.428858   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:25.759138   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:26.114398   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:26.518364   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:26.905690   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:27.311954   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:27.835521   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:28.136766   639 estimator.cpp:692] Failed to construect sfm!!!
+W20261222 02:56:28.478243   639 estimator.cpp:692] Failed to construect sfm!!!
+I20261222 02:56:29.123765   639 estimator.cpp:500] Initialization complete. Switching to NON_LINEAR mode.
+E20261222 02:56:30.849324   640 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 1.955
+E20261222 02:56:35.452016   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 3.105
+E20261222 02:56:35.494439   612 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 3.11
+E20261222 02:56:46.556239   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.22
+E20261222 02:56:46.605175   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 1.33
+E20261222 02:56:46.620029   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 1.335
+E20261222 02:56:50.530833   640 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 3.925
+E20261222 02:57:02.906392   640 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.325
+E20261222 02:57:02.910916   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.33
+E20261222 02:57:07.991904   640 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 5.27
+E20261222 02:57:37.673981   640 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.43
+E20261222 02:57:38.745457   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 5.605
+E20261222 02:57:38.817185   612 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 5.61
+E20261222 02:57:51.278314   641 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.255
+E20261222 02:57:58.442960   640 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.985
+E20261222 02:58:03.324083   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 5.025
+E20261222 02:58:04.611672   640 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 5.37
+E20261222 02:58:06.036628   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.665
+E20261222 02:58:06.092170   641 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 2.91
+E20261222 02:58:21.474632   641 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.24
+E20261222 02:58:21.620617   640 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.245
+E20261222 02:58:21.764703   612 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 1.15
+E20261222 02:58:22.560649   612 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 2.04
+E20261222 02:58:35.756001   612 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 3.685
+E20261222 02:58:35.758009   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 3.69
+E20261222 02:58:38.061738   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 3.18
+E20261222 02:58:38.262969   612 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.605
+E20261222 02:58:38.278656   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.39
+E20261222 02:58:41.802627   612 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 5.135
+E20261222 02:58:46.251083   640 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 5.37
+E20261222 02:58:46.378516   640 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 5.375
+E20261222 02:58:56.050988   612 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 4.485
+E20261222 02:58:59.959532   612 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 1.27
+E20261222 02:59:02.046064   642 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 1.775
+E20261222 02:59:45.910763   641 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 5.145
+E20261222 02:59:54.899472   641 estimator.cpp:1463] Abnormal IMU timestamp jump detected: 5.01
+[INFO] [1797897624.657600481] [rclcpp]: signal_handler(SIGINT/SIGTERM)

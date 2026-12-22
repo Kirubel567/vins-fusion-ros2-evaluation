@@ -1,0 +1,2 @@
+[INFO] [1797899604.193591243] [odometry_tum_recorder]: recording /odometry -> /mnt/d/2Month/python/robotics/assignment/results/handheld_pipeline_test/est.tum
+wrote 2152 poses; latency [s, dataset time] median 0.036 p95 0.282 max 1.148

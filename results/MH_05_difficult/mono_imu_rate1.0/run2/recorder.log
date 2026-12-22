@@ -1,0 +1,2 @@
+[INFO] [1797894812.012569307] [odometry_tum_recorder]: recording /odometry -> /mnt/d/2Month/python/robotics/assignment/results/MH_05_difficult/mono_imu/test2/est.tum
+wrote 1857 poses; latency [s, dataset time] median 0.122 p95 4.023 max 6.523

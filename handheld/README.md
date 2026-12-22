@@ -1,30 +1,30 @@
 # Part 5: handheld camera experiment (bonus)
 
 VINS-Fusion needs either two cameras or one camera **plus an IMU**. A phone has
-one rear camera and an IMU, so the run uses the mono+IMU mode, the same mode
-as the EuRoC replication in Part 3.
+one rear camera and an IMU, so we use the mono+IMU mode, the same mode we ran
+on EuRoC in Part 3.
 
-Everything below is done by both partners together. Both reports contain the
-same Appendix A.
+Both partners do everything below together, and both reports get the same
+Appendix A.
 
 ## 1. Install the recording app (Android)
 
-Install **OpenCamera Sensors** (F-Droid: `com.opencamera_sensors.app`, or the
-APK from github.com/prime-slam/OpenCamera-Sensors/releases). It records the
-video together with gyroscope and accelerometer CSV files whose timestamps use
-the same clock as the video frames. A normal camera app cannot do this, and
-without a shared clock VINS cannot fuse camera and IMU.
+Install **OpenCamera Sensors** (APK from
+github.com/prime-slam/OpenCamera-Sensors/releases). It records the video
+together with gyroscope and accelerometer CSV files whose timestamps use the
+same clock as the video frames. A normal camera app can't do that, and without
+a shared clock VINS has no way to fuse the camera and the IMU.
 
 Settings:
 
 1. Preferences → enable **Camera2 API**.
 2. Preferences → IMU settings → turn on **Enable sync video IMU recording**.
 3. In the preview, check that **Timestamp source** shows `realtime`. If it
-   does not, the phone cannot synchronize camera and IMU: use another phone.
+   doesn't, this phone can't synchronise camera and IMU; try another phone.
 4. Video settings: **disable video stabilization** and **OIS**. Resolution
    **640x480 or 1280x720**, 30 fps.
-5. Focus: **locked / fixed focus**, not continuous autofocus. Focus changes
-   the focal length, and the calibration then no longer holds.
+5. Focus: **locked / fixed focus**, not continuous autofocus. Refocusing
+   changes the focal length, and then the calibration is no longer valid.
 
 ## 2. Calibrate the camera (same phone, same video settings)
 
@@ -44,8 +44,9 @@ python3 scripts/handheld/calibrate_camera.py --video handheld/raw/calib/VID_xxx.
     --out config/handheld/cam0_pinhole.yaml
 ```
 
-Report fx, fy, cx, cy, k1, k2, p1, p2 and the RMS reprojection error from
-`config/handheld/cam0_pinhole_report.json`. Below 0.5 px is good. Then set
+The values for the report (fx, fy, cx, cy, k1, k2, p1, p2 and the RMS
+reprojection error) end up in `config/handheld/cam0_pinhole_report.json`.
+Anything below 0.5 px is a good calibration. Then set
 `image_width` and `image_height` in `config/handheld/phone_mono_imu_config.yaml`
 to the size the script printed: 640x480 for 4:3 video, 640x360 for 16:9.
 
@@ -54,14 +55,14 @@ to the size the script printed: 640x480 for 4:3 video, 640x360 for 16:9.
 * Choose the route: the NB corridor, around the library grass, or entrance →
   library → entrance. Put tape on the floor at the start point.
 * Start recording, **then hold the phone still for 2 s and move it gently
-  sideways and up/down for 3-5 s** before walking. A monocular VIO needs
-  acceleration to make metric scale observable, and cannot initialise while
-  standing still.
+  sideways and up/down for 3-5 s** before you start walking. Monocular VIO
+  needs acceleration to see metric scale, so it can't initialise while the
+  phone is standing still.
 * Walk at a normal pace, holding the phone in front of you with the rear
   camera looking forward. Avoid pointing at blank walls or the sky, and avoid
   fast turns.
 * Finish exactly on the tape mark, facing the same way, and stop recording.
-* Record 2-3 loops, so that one bad run is not the only one you have.
+* Record 2-3 loops, so you aren't stuck if one of them goes wrong.
 * Write down the route, the approximate length (count steps or use the map),
   the time, the light, and how many people were walking around.
 
@@ -76,18 +77,32 @@ cd /mnt/d/2Month/python/robotics/assignment
 python3 scripts/handheld/phone_to_ros2bag.py --video handheld/raw/loop1/VID_xxx.mp4 \
     --out ~/handheld/bag/loop1 --width 640 --fps 20
 
-# run VINS-Fusion with RViz (record the screen while this runs)
+# run VINS-Fusion with RViz. Play at 0.25x: at 1.0x this laptop cannot keep up
+# and VINS diverges once IMU data is dropped (see report Table 4).
 CONFIG=$PWD/config/handheld/phone_mono_imu_config.yaml \
-BAG=~/handheld/bag/loop1 OUT=$PWD/results/handheld/loop1 RVIZ=1 \
+BAG=~/handheld/bag/loop1 OUT=$PWD/results/handheld/loop1 RVIZ=1 RATE=0.25 RVIZ_HOLD=30 \
     bash scripts/06_run_vins.sh
+```
 
+Meanwhile, in a Windows terminal, record the RViz window (the video is the
+"shown in a video" evidence for Part 5). `--seconds` = walk length in s × 4 + ~40
+(300 for a 65 s walk); needs `pip install imageio-ffmpeg`:
+
+```powershell
+python scripts/record_screen.py --out media/handheld_loop1.mp4 --seconds 300 --fps 5
+```
+
+In RViz, pan and zoom (mouse) until the whole loop is in view; the saved view in
+`config/rviz/vins_mono_imu.rviz` is centred on the EuRoC machine hall.
+
+```bash
 # end-point error of the loop (start and end are the same physical point)
 python3 scripts/handheld/loop_endpoint_error.py --est results/handheld/loop1/est.tum \
     --out results/handheld/loop1
 ```
 
-If VINS does not initialise, or the trajectory flies away in the first
-seconds, look at `results/handheld/loop1/vins.log`. The usual causes are:
+If VINS doesn't initialise, or the trajectory flies off in the first few
+seconds, check `results/handheld/loop1/vins.log`. The usual suspects are:
 
 * wrong `image_width`/`image_height`;
 * a calibration made with different video settings;
