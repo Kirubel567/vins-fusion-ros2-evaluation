@@ -33,8 +33,8 @@ Settings:
 2. Record a ~60 s video with the same app and the same settings, moving the
    phone around the board: all corners and edges of the image, tilted views,
    near and far. Keep the board sharp, with no motion blur.
-3. Copy the folder `DCIM/OpenCamera/...` to the PC, for example to
-   `handheld/raw/calib/`.
+3. Copy the video from `DCIM/OpenCamera/` on the phone to the PC, for example
+   to `handheld/raw/calib/` (the calibration only needs the video).
 4. Run:
 
 ```bash
@@ -66,8 +66,22 @@ to the size the script printed: 640x480 for 4:3 video, 640x360 for 16:9.
 * Write down the route, the approximate length (count steps or use the map),
   the time, the light, and how many people were walking around.
 
-Copy each recording folder to `handheld/raw/loop1/`, `handheld/raw/loop2/`, ...
-(`handheld/raw/` is git-ignored because the videos are large).
+**Where the files are on the phone.** OpenCamera Sensors splits each
+recording over two places (connect the phone by USB, choose "File transfer",
+or use the phone's Files app):
+
+* `DCIM/OpenCamera/VID_xxx.mp4`: the video;
+* `DCIM/OpenCamera/<date of the video>/`: a subfolder with
+  `VID_xxx_gyro.csv`, `VID_xxx_accel.csv` and `VID_xxx_timestamps.csv`
+  (plus `_magnetic.csv` and `_flash.csv`, which we don't use).
+
+If the subfolder or the CSVs are missing, "Enable sync video IMU recording"
+was off. If a CSV is empty (0 KB), the recording failed. Record again in both cases.
+
+Put the video **and** its three CSVs together in one folder on the PC,
+`handheld/raw/loop1/`, `handheld/raw/loop2/`, ...: the converter looks for the
+CSVs next to the video (or pass `--gyro`, `--accel`, `--frame-ts` explicitly).
+`handheld/raw/` is git-ignored because the videos are large.
 
 ## 4. Convert, run, evaluate
 
