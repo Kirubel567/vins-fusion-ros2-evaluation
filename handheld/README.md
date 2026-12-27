@@ -125,6 +125,18 @@ seconds, check `results/handheld/loop1/vins.log`. The usual suspects are:
   `estimate_extrinsic: 2` to calibrate the rotation from scratch while you
   rotate the phone about all three axes in the first ~10 s.
 
+## Optional: test the pipeline without a phone
+
+`scripts/handheld/make_test_recording_from_euroc.py` writes the EuRoC bag out in the
+phone app's format (MP4 plus gyro, accel and timestamp CSVs), so the steps in section 4
+can be tested before any phone data exists. Our result is in `results/handheld_pipeline_test/`
+(report Appendix A.4).
+
+```bash
+python3 scripts/handheld/make_test_recording_from_euroc.py \
+    --bag ~/datasets/euroc/MH_05_difficult/MH_05_difficult_ros2 --out /tmp/fake_phone/VID_test.mp4
+```
+
 ## 5. What goes into Appendix A
 
 1. Calibration: the intrinsics and the RMS reprojection error, with the board and settings used.
