@@ -3,7 +3,7 @@
 #
 # Environment variables (defaults in brackets):
 #   SEQ    [MH_05_difficult]   EuRoC sequence
-#   MODE   [mono_imu]          mono_imu | stereo_imu | stereo  (selects config)
+#   MODE   [mono_imu]          selects config/euroc/euroc_<MODE>_config.yaml (only mono_imu is included)
 #   RATE   [1.0]               ros2 bag play rate
 #   RVIZ   [0]                 1 = open RViz with config/rviz/vins_mono_imu.rviz
 #   RUN    [run1]              output sub-folder name
