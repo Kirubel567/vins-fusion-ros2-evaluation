@@ -25,8 +25,8 @@ results/MH_05_difficult/mono_imu/summary.md    mean ± std over the 5 runs
 results/MH_05_difficult/mono_imu/rviz/         the run shown in the video (not in the statistics)
 results/MH_05_difficult/mono_imu_rate1.0/      the two runs at full speed that diverged
 results/handheld_pipeline_test/                Part 5 pipeline tested on EuRoC data
-report/              report source (template.html, narrative.py, problems.py, build_report.py) and the PDF
-media/               screen recordings and RViz screenshots
+report/              the report (report.pdf)
+media/               the screen recording of the RViz run
 handheld/            how to do the Part 5 recording; its results go to results/handheld/
 ```
 
@@ -101,16 +101,6 @@ A few things worth knowing about the runs:
 
 ## Rebuilding the report
 
-On Windows (it uses headless Edge for the PDF):
-
-```bash
-python report/build_report.py    # fills report/template.html from results/ -> report.html and report.pdf
-```
-
-On another system the script still writes `report/report.html`; print that to PDF from any browser.
-
-## Papers
-
-The PDFs are not in the repository (copyright). The arXiv versions are
+On Windows (it uses headless Edge for rXiv versions are
 [VINS-Fusion, 1901.03638](https://arxiv.org/abs/1901.03638) and
 [VINS-Mono, 1708.03852](https://arxiv.org/abs/1708.03852).
