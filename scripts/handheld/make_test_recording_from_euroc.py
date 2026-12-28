@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Write an EuRoC ROS 2 bag out as an OpenCamera-Sensors-style recording.
-
-Used only to test the Part 5 pipeline (phone_to_ros2bag.py -> VINS) before
-the real phone data exists: the output has the same files and CSV formats
-as a phone recording (mp4 video + _gyro/_accel/_timestamps CSVs).
+"""Write an EuRoC bag out like a phone recording (mp4 + CSVs), to test phone_to_ros2bag.py.
 
     python3 make_test_recording_from_euroc.py --bag ~/datasets/euroc/MH_05_difficult/MH_05_difficult_ros2 \
         --out /tmp/fake_phone/VID_test.mp4

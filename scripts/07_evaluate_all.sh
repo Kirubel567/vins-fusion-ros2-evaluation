@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Evaluates every run of one configuration and writes the summary table.
-#   SEQ [MH_05_difficult]  MODE [mono_imu]
+# ATE/RPE for every run, then the mean ± std table.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DATA=${DATA:-$HOME/datasets/euroc}
@@ -10,7 +9,7 @@ GT="$DATA/$SEQ/gt.tum"
 DIR="$REPO/results/$SEQ/$MODE"
 export MPLBACKEND=Agg
 
-cp "$GT" "$REPO/results/$SEQ/gt.tum"     # keep the ground truth used, for reproducibility
+cp "$GT" "$REPO/results/$SEQ/gt.tum"
 for run in "$DIR"/run*/; do
   [ -s "$run/est.tum" ] || { echo "skip $run (no est.tum)"; continue; }
   echo "== $run"

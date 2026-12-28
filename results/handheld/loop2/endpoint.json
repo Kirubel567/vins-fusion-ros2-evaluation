@@ -1,0 +1,15 @@
+{
+  "poses": 2627,
+  "duration_s": 175.10523245199875,
+  "path_length_m": 163.0664751249975,
+  "end_point_error_m": 6.298585495439779,
+  "end_point_error_xyz_m": [
+    3.736277412404036,
+    3.9816821531281037,
+    3.1398435585845546
+  ],
+  "end_point_error_horizontal_m": 5.460179637244497,
+  "end_point_error_vertical_m": 3.1398435585845546,
+  "drift_percent_of_length": 3.8625876291320096,
+  "max_step_m": 0.12925297654466097
+}

@@ -1,21 +1,9 @@
 #!/usr/bin/env python3
-"""Convert a phone recording (video + IMU CSVs) into a ROS 2 bag for VINS-Fusion.
+"""OpenCamera Sensors recording (mp4 + gyro/accel/timestamps CSVs) to a ROS 2 bag
+with /cam0/image_raw (mono8) and /imu0 (accel interpolated to the gyro times).
+Keep each recording in its own folder: CSVs with other names are found there.
 
-Input layout = OpenCamera Sensors (github.com/prime-slam/OpenCamera-Sensors),
-"Enable sync video IMU recording" ON:
-    <name>.mp4
-    <name>_gyro.csv        x, y, z, timestamp_ns     (rad/s)
-    <name>_accel.csv       x, y, z, timestamp_ns     (m/s^2, incl. gravity)
-    <name>_timestamps.csv  timestamp_ns              (one line per video frame)
-All timestamps come from the same clock, so camera and IMU are synchronized
-up to a small offset that VINS-Fusion estimates online (estimate_td: 1).
-
-Output bag topics (what config/handheld/phone_mono_imu_config.yaml expects):
-    /cam0/image_raw  sensor_msgs/Image  mono8, raw sensor orientation
-    /imu0            sensor_msgs/Imu    gyro samples + accel interpolated
-
-    python3 phone_to_ros2bag.py --video VID.mp4 --out ~/handheld/bag/loop1 \
-        [--gyro ..] [--accel ..] [--frame-ts ..] [--width 640] [--fps 20]
+    python3 phone_to_ros2bag.py --video VID.mp4 --out ~/handheld/bag/loop1 --width 640 --fps 20
 """
 import argparse
 import os
@@ -40,12 +28,19 @@ def read_csv_numeric(path):
     return np.array(rows)
 
 
-def sibling(video, suffix):
+def sibling(video, suffix, keyword):
+    """<video><suffix>, else the only CSV in the folder with keyword in its name."""
     base = os.path.splitext(video)[0]
-    for cand in (base + suffix, os.path.join(os.path.dirname(video),
-                                             os.path.basename(base) + suffix)):
-        if os.path.exists(cand):
-            return cand
+    if os.path.exists(base + suffix):
+        return base + suffix
+    folder = os.path.dirname(os.path.abspath(video))
+    found = sorted(f for f in os.listdir(folder)
+                   if f.lower().endswith(".csv") and keyword in f.lower())
+    if len(found) == 1:
+        return os.path.join(folder, found[0])
+    if len(found) > 1:
+        sys.exit(f"several {keyword} CSVs next to the video ({', '.join(found)}); "
+                 "pass the right one explicitly")
     return None
 
 
@@ -63,9 +58,10 @@ def main():
     ap.add_argument("--trim-end", type=float, default=0.0, help="drop last seconds")
     a = ap.parse_args()
 
-    gyro_p = a.gyro or sibling(a.video, "_gyro.csv")
-    acc_p = a.accel or sibling(a.video, "_accel.csv")
-    ts_p = a.frame_ts or sibling(a.video, "_timestamps.csv")
+    gyro_p = a.gyro or sibling(a.video, "_gyro.csv", "gyro")
+    acc_p = a.accel or sibling(a.video, "_accel.csv", "accel")
+    ts_p = a.frame_ts or sibling(a.video, "_timestamps.csv", "timestamps")
+    print(f"gyro: {gyro_p}\naccel: {acc_p}\nframe timestamps: {ts_p}")
     for n, p in [("gyro", gyro_p), ("accel", acc_p), ("frame timestamps", ts_p)]:
         if not p:
             sys.exit(f"cannot find the {n} file next to the video; pass it explicitly")
@@ -85,7 +81,6 @@ def main():
         sys.exit("frame timestamps do not overlap the IMU timestamps: different clocks? "
                  "Check 'Timestamp source: realtime' in the app.")
 
-    # IMU messages at gyro times; accelerometer linearly interpolated
     keep = (g_t >= lo) & (g_t <= hi)
     g_t, gyro = g_t[keep], gyro[keep]
     acc_i = np.stack([np.interp(g_t, a_t, acc[:, k]) for k in range(3)], axis=1)

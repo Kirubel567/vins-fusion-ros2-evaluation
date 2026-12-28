@@ -1,16 +1,10 @@
 #!/usr/bin/env bash
-# Builds glog 0.6.0 and Ceres Solver 2.1.0 into a user prefix (no root needed).
-#
-# Why build them ourselves: the port's README asks for Ceres 2.1.0, but
-# Ubuntu 22.04's apt only has Ceres 2.0.0 (libceres-dev), and our setup ran
-# without root anyway. We have not tested the port against apt's Ceres 2.0.
-#
-# Takes about 40 min on a 2-core i7-6500U with JOBS=2; more jobs ran the
-# 3 GB WSL VM out of memory.
+# glog 0.6.0 and Ceres 2.1.0 into ~/opt/vins_deps. The port wants Ceres 2.1, apt on 22.04 has 2.0.
+# About 40 min on 2 cores; more than 2 jobs ran WSL (3 GB) out of memory.
 set -euo pipefail
 
 PREFIX=${PREFIX:-$HOME/opt/vins_deps}
-JOBS=${JOBS:-2}          # keep low: each Ceres TU needs ~1 GB RAM
+JOBS=${JOBS:-2}
 SRC=${SRC:-$HOME/opt/src}
 mkdir -p "$PREFIX" "$SRC"
 
@@ -18,7 +12,6 @@ fetch () {  # url dir
   [ -d "$SRC/$2" ] || { curl -sSL "$1" | tar -xz -C "$SRC"; }
 }
 
-# ---- glog 0.6.0 (no gflags dependency) -----------------------------------
 fetch https://github.com/google/glog/archive/refs/tags/v0.6.0.tar.gz glog-0.6.0
 cmake -S "$SRC/glog-0.6.0" -B "$SRC/glog-0.6.0/build" \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX" \
@@ -27,7 +20,6 @@ cmake -S "$SRC/glog-0.6.0" -B "$SRC/glog-0.6.0/build" \
 cmake --build "$SRC/glog-0.6.0/build" -j"$JOBS"
 cmake --install "$SRC/glog-0.6.0/build"
 
-# ---- Ceres Solver 2.1.0 ---------------------------------------------------
 fetch http://ceres-solver.org/ceres-solver-2.1.0.tar.gz ceres-solver-2.1.0
 cmake -S "$SRC/ceres-solver-2.1.0" -B "$SRC/ceres-solver-2.1.0/build" \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX" \

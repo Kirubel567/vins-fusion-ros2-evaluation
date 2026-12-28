@@ -1,18 +1,9 @@
 #!/usr/bin/env python3
-"""Intrinsic calibration of a phone/webcam from a checkerboard video or images.
+"""Camera intrinsics from a checkerboard video, saved as a camodocal PINHOLE yaml.
+Use the same --width as phone_to_ros2bag.py; --cols/--rows count inner corners.
 
-Writes the result in the camodocal PINHOLE format that VINS-Fusion reads
-(cam0_pinhole.yaml) plus a JSON report with the RMS reprojection error.
-
-The images must have the SAME size and orientation as the frames that
-phone_to_ros2bag.py writes into the bag (same --width, raw sensor
-orientation), otherwise the intrinsics do not apply.
-
-    python3 calibrate_camera.py --video calib.mp4 --cols 9 --rows 6 \
-        --square 0.025 --width 640 --out config/handheld/cam0_pinhole.yaml
-    python3 calibrate_camera.py --images "calib/*.jpg" ...
-
---cols/--rows are the number of INNER corners (a 10x7-square board has 9x6).
+    python3 calibrate_camera.py --video calib.mp4 --cols 9 --rows 6 --square 0.025 \
+        --width 640 --out config/handheld/cam0_pinhole.yaml
 """
 import argparse
 import glob
@@ -25,7 +16,7 @@ import numpy as np
 
 def frames_from_video(path, step):
     cap = cv2.VideoCapture(path)
-    # keep the raw sensor orientation, exactly as phone_to_ros2bag.py does
+    # same orientation as phone_to_ros2bag.py
     if hasattr(cv2, "CAP_PROP_ORIENTATION_AUTO"):
         cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 0)
     i = 0
@@ -86,13 +77,11 @@ def main():
     if len(img_pts) < 10:
         raise SystemExit("need at least 10 views with the full board visible")
 
-    # spread the views evenly if there are too many (calibration is O(n))
     if len(img_pts) > a.max_views:
         idx = np.linspace(0, len(img_pts) - 1, a.max_views).astype(int)
         obj_pts = [obj_pts[i] for i in idx]
         img_pts = [img_pts[i] for i in idx]
 
-    # radial-tangential model (k1, k2, p1, p2), as used by camodocal PINHOLE
     flags = cv2.CALIB_FIX_K3
     rms, K, dist, rvecs, tvecs = cv2.calibrateCamera(obj_pts, img_pts, size, None, None,
                                                      flags=flags)

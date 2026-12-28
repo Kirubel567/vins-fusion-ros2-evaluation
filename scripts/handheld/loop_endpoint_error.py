@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""End-point error of a closed-loop handheld run (no ground truth needed).
-
-The walk starts and ends at the same marked spot, so the distance between
-the first and last estimated positions is the accumulated drift.
+"""End-point error of a closed-loop walk: the distance between the first and last pose.
 
     python3 loop_endpoint_error.py --est est.tum --out results/handheld/loop1
 """

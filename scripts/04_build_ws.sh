@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the vins_fusion_ros2 package against the user-prefix glog/Ceres.
+# Build the port against the glog/Ceres from 03_build_deps.sh.
 set -eo pipefail
 WS=${WS:-$HOME/vins_ws}
 PREFIX=${PREFIX:-$HOME/opt/vins_deps}

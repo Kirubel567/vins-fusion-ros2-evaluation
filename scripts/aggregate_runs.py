@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Collect metrics.json of all runs of one configuration into a summary.
+"""Mean ± std over the runs in a folder -> summary.json, summary.md
 
     python3 aggregate_runs.py results/MH_05_difficult/mono_imu
-Writes summary.json and summary.md in that folder.
 """
 import glob
 import json

@@ -1,19 +1,7 @@
 #!/usr/bin/env python3
-"""Download one EuRoC sequence without fetching the whole 12 GB archive.
+"""Get one EuRoC sequence (bag + ground truth) out of the 12.7 GB machine_hall.zip
+with HTTP range requests, instead of downloading all of it.
 
-The EuRoC dataset is now hosted by the ETH Research Collection only as one
-zip per environment (machine_hall.zip is 12.7 GB). A zip keeps its central
-directory at the end, so with HTTP range requests we can list the archive
-and copy out only the members we need:
-
-* <SEQ>.bag   (ROS 1 bag, ~1.6 GB for MH_05): downloaded in parallel chunks,
-  resumable (chunks already on disk are skipped).
-* ground truth: data.csv is read from the ASL-format <SEQ>.zip inside the outer
-  zip (only that member is fetched if the inner zip is uncompressed;
-  for machine_hall.zip it is deflated, so the 0.8 GB ASL zip is fetched).
-
-Usage:
-    python3 02_get_euroc.py --list
     python3 02_get_euroc.py --seq MH_05_difficult --out ~/datasets/euroc
 """
 import argparse
@@ -41,7 +29,7 @@ def http_range(url, start, end, retries=5):
                 data = r.read()
             if len(data) == end - start + 1:
                 return data
-        except Exception as e:  # network hiccup: retry
+        except Exception as e:
             print(f"\nretry {k + 1} for {start}-{end}: {e}", file=sys.stderr)
         time.sleep(2 * (k + 1))
     raise IOError(f"failed to fetch bytes {start}-{end}")
@@ -145,13 +133,7 @@ def fetch_member(f, info, dest, workers):
 
 
 def fetch_groundtruth(f, inner_info, dest, workers):
-    """Get data.csv out of the ASL zip that sits inside the outer zip.
-
-    If the inner zip is stored uncompressed, only data.csv is read via ranges.
-    In machine_hall.zip it is deflate-compressed (cannot be random-accessed),
-    so the whole ASL zip (~0.8 GB for MH_05) is downloaded and data.csv is
-    extracted from it.
-    """
+    """data.csv from the inner ASL zip; a compressed inner zip has to be fetched whole."""
     if os.path.exists(dest):
         print(f"skip (exists) {dest}")
         return

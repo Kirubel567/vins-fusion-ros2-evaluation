@@ -1,0 +1,8 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1798449185.061605135] [rosbag2_storage]: Opened database '/home/kirubel/handheld/bag/loop2/loop2.db3' for READ_ONLY.
+[INFO] [1798449185.063052248] [rosbag2_player]: Set rate to 0.5
+[INFO] [1798449185.080511136] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1798449185.081433126] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1798449185.082177065] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1798449185.082899691] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1798449185.083631251] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1798449185.085206433] [rosbag2_storage]: Opened database '/home/kirubel/handheld/bag/loop2/loop2.db3' for READ_ONLY.

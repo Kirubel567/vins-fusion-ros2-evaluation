@@ -1,15 +1,6 @@
 #!/usr/bin/env python3
-"""ROS 2 node: write every nav_msgs/Odometry message to a TUM trajectory file.
-
-The vins_fusion_ros2 port does not write its own result file (it creates
-vio.csv but never fills it), so the trajectory is taken from /odometry.
-The header stamp is the image time from the dataset, so the file can be
-compared with ground truth directly.
-
-With use_sim_time:=true (bag played with --clock) the node also logs the
-output latency of every pose, i.e. /clock time at reception minus the pose's
-image stamp, in <out>.latency (seconds of dataset time). It shows whether the
-estimator keeps up with the data rate.
+"""Save every Odometry message to a TUM file (the port never fills its own vio.csv).
+Also writes <out>.latency: /clock time on arrival minus the pose stamp.
 
     python3 record_odometry_tum.py --topic /odometry --out est.tum --ros-args -p use_sim_time:=true
 """
@@ -42,7 +33,7 @@ class Recorder(Node):
     def cb(self, msg):
         t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
         if self.last_t is not None and t <= self.last_t:
-            return  # the publisher may repeat the latest pose; keep one per stamp
+            return  # repeated pose
         self.last_t = t
         p = msg.pose.pose.position
         q = msg.pose.pose.orientation
@@ -69,8 +60,7 @@ def main():
     ap.add_argument("--topic", default="/odometry")
     ap.add_argument("--out", required=True)
     a, ros_args = ap.parse_known_args()
-    # Handle SIGINT/SIGTERM ourselves: with rclpy's own handler the node
-    # sometimes hung or raised RCLError when stopped during a callback.
+    # own signal handling: with rclpy's, Ctrl-C sometimes hung the node
     rclpy.init(args=ros_args, signal_handler_options=SignalHandlerOptions.NO)
     node = Recorder(a.topic, a.out)
     stop = []

@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Convert EuRoC state_groundtruth_estimate0/data.csv to TUM format.
-
-EuRoC columns: timestamp[ns], p_RS_R_x, y, z [m], q_RS_w, x, y, z, v..., b...
-TUM columns:   timestamp[s] tx ty tz qx qy qz qw
-The ground truth is the pose of the IMU (body) frame, which is also the
-frame VINS-Fusion reports on /odometry, so no extrinsic is applied.
-"""
+"""EuRoC ground truth (data.csv) to TUM. It is in the IMU frame, same as /odometry."""
 import csv
 import sys
 

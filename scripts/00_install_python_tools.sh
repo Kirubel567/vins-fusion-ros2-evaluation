@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Installs the Python evaluation tools (evo, rosbags) for the current user.
-# No root needed. Ubuntu 22.04's python3 ships without pip in a minimal WSL
-# image, so pip is bootstrapped into ~/.local first.
+# evo and rosbags for the current user. The WSL Ubuntu image has no pip, so get it first.
 set -euo pipefail
 
 if ! python3 -m pip --version >/dev/null 2>&1; then

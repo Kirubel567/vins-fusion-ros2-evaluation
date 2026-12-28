@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""ATE / RPE evaluation of one estimated trajectory against ground truth.
-
-Uses evo (github.com/MichaelGrupp/evo) as a library so that every number in
-the report comes from one script with fixed settings:
-
-* association: nearest timestamp, max 10 ms difference
-* ATE: translation part after SE(3) Umeyama alignment (rigid, no scale,
-  the equivalent of Horn's method used in the VINS-Fusion paper). A Sim(3)
-  ATE is also given for reference, with the recovered scale.
-* RPE: translation [m] and rotation [deg] over fixed travelled distances of
-  1, 2, 10, 20, 30, 40 m (the distances of Fig. 4 in the VINS-Fusion paper).
+"""ATE and RPE of one trajectory against ground truth, with evo.
 
     python3 evaluate.py --gt gt.tum --est est.tum --out results/dir --label "VINS-Fusion mono+IMU"
 """
@@ -46,7 +36,7 @@ def main():
     est_full = file_interface.read_tum_trajectory_file(a.est)
     ref, est = sync.associate_trajectories(ref_full, est_full, max_diff=0.01)
 
-    # ---- ATE, SE(3) alignment -------------------------------------------
+    # ATE after SE(3) alignment, as in the VINS-Fusion paper
     est_se3 = copy.deepcopy(est)
     R, t, _ = est_se3.align(ref, correct_scale=False)
     ape = metrics.APE(metrics.PoseRelation.translation_part)
@@ -54,13 +44,13 @@ def main():
     ape_rot = metrics.APE(metrics.PoseRelation.rotation_angle_deg)
     ape_rot.process_data((ref, est_se3))
 
-    # ---- ATE, Sim(3) alignment (reference only) ---------------------------
+    # Sim(3), for reference
     est_sim3 = copy.deepcopy(est)
     _, _, scale = est_sim3.align(ref, correct_scale=True)
     ape_sim3 = metrics.APE(metrics.PoseRelation.translation_part)
     ape_sim3.process_data((ref, est_sim3))
 
-    # ---- RPE over fixed distances ---------------------------------------
+    # RPE over 1-40 m (VINS-Fusion Fig. 4)
     rpe = {}
     for d in RPE_DELTAS_M:
         entry = {}
@@ -76,10 +66,7 @@ def main():
                 entry[name] = {"error": str(e)}
         rpe[str(d)] = entry
 
-    # ---- VINS-Mono protocol (Sect. IX-A of the VINS-Mono paper) ------------
-    # "throw the first 100 outputs, use the following 150 outputs to align with
-    # the ground truth, and compare the remaining outputs". VINS-Mono outputs at
-    # 10 Hz, so this is done by time: skip 10 s, align on the next 15 s.
+    # VINS-Mono protocol: skip 10 s, align on the next 15 s, score the rest
     tm = est.timestamps - est.timestamps[0]
     win = np.where((tm >= 10.0) & (tm < 25.0))[0]
     rest = np.where(tm >= 25.0)[0]
@@ -128,15 +115,7 @@ def main():
                                    "max": float(lat.max())}
     with open(os.path.join(a.out, "metrics.json"), "w") as f:
         json.dump(res, f, indent=2)
-    np.savez(os.path.join(a.out, "errors.npz"),
-             t=est_se3.timestamps, ate=ape.error,
-             **{f"rpe_trans_{k}": np.array(v.get("trans_m_values", []))
-                for k, v in rpe.items()},
-             **{f"rpe_rot_{k}": np.array(v.get("rot_deg_values", []))
-                for k, v in rpe.items()})
-    file_interface.write_tum_trajectory_file(os.path.join(a.out, "est_aligned_se3.tum"), est_se3)
 
-    # ---- plots -----------------------------------------------------------
     gt_pos = ref_full.positions_xyz
     ep = est_se3.positions_xyz
     fig, ax = plt.subplots(figsize=(6.5, 5.5))
